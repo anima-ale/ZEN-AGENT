@@ -1,6 +1,6 @@
 {
-    "version":  "0.9.1",
-    "notes":  "- La lineetta di minimizzazione nel pannello è sostituita da quella del pallino; finestra principale non più ridimensionabile (l\u0027input elastico continua a funzionare).",
+    "version":  "0.9.2",
+    "notes":  "- Il trattino fluttuante diventa un normale tasto nell\u0027header (crea il pallino), accanto a una X che riporta subito la finestra nel rettangolino ZEN in alto.",
     "url":  "https://github.com/anima-ale/ZEN-AGENT/releases/latest/download/ZEN-AGENT_x64-setup.exe",
-    "sha256":  "40bcc023c91630ee77c86487d5e3fe960e73ea8c9ef8c4a296a5a8ab272a3fe7"
+    "sha256":  "76cefa4819b222902a46880ad748367167d94d360ac47fd7ac76cabd97b3c999"
 }

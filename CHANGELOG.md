@@ -1,5 +1,8 @@
 # Changelog ZEN-AGENT
 
+## [0.9.2]
+- Il trattino fluttuante diventa un normale tasto nell'header (crea il pallino), accanto a una X che riporta subito la finestra nel rettangolino ZEN in alto.
+
 ## [0.9.1]
 - La lineetta di minimizzazione nel pannello è sostituita da quella del pallino; finestra principale non più ridimensionabile (l'input elastico continua a funzionare).
 

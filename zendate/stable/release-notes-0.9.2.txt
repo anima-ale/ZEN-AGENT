@@ -1,0 +1,1 @@
+- Il trattino fluttuante diventa un normale tasto nell'header (crea il pallino), accanto a una X che riporta subito la finestra nel rettangolino ZEN in alto.

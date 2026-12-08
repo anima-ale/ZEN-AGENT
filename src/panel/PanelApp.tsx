@@ -648,6 +648,12 @@ export default function PanelApp() {
           <button className="icon-btn" title="Elimina definitivamente la chat" onClick={clearHistory}>
             <Icon d={P.trash} />
           </button>
+          <button className="icon-btn" title="Riduci a pallino trascinabile" onClick={() => api.dotShow().catch(() => undefined)}>
+            <Icon d={P.minus} />
+          </button>
+          <button className="icon-btn" title="Torna al rettangolino ZEN in alto" onClick={minimizeUp}>
+            <Icon d={P.x} />
+          </button>
         </div>
 
         <div id="status-bar">
@@ -843,13 +849,6 @@ export default function PanelApp() {
           </div>
         )}
       </div>
-      <button
-        id="dot-btn"
-        title="Riduci a pallino trascinabile"
-        onClick={() => api.dotShow().catch(() => undefined)}
-      >
-        <span />
-      </button>
     </div>
   );
 }
