@@ -2574,6 +2574,12 @@ fn repair_opencode_db(app: tauri::AppHandle) -> Result<String, String> {
 
 fn show_panel_window(app: &tauri::AppHandle) {
     clear_response_flag(app);
+    // La finestrella in alto si chiude quando il pannello si apre.
+    if let Some(d) = app.get_webview_window("drop") {
+        let _ = d.hide();
+        let _ = d.emit("zen-drop-state", false);
+    }
+    DROP_PINNED.store(false, Ordering::SeqCst);
     if let Some(w) = app.get_webview_window("panel") {
         let _ = w.show();
         let _ = w.unminimize();
@@ -2711,67 +2717,140 @@ fn set_drop_dragging(dragging: bool) {
 /// La fascia non intercetta mai i click: la finestra resta nascosta finche
 /// il cursore non sfiora il bordo superiore, e resta click-through ovunque
 /// tranne sulla pill (o durante un trascinamento file).
-fn setup_drop_tracker(app: &tauri::AppHandle) {
-    size_drop_to_monitor(app);
-    let handle = app.clone();
-    std::thread::spawn(move || {
-        let mut far_ticks: u32 = 0;
-        let mut last_ignore: Option<bool> = None;
-        loop {
-        std::thread::sleep(std::time::Duration::from_millis(120));
-        let Some(w) = handle.get_webview_window("drop") else {
-            continue;
-        };
-        #[cfg(target_os = "windows")]
-        let (cx, cy) = winmouse::cursor();
-        #[cfg(not(target_os = "windows"))]
-        let (cx, cy) = (0i32, 9999i32);
-        #[cfg(target_os = "windows")]
-        let held = winmouse::lbutton_held();
-        #[cfg(not(target_os = "windows"))]
-        let held = false;
-        // Bordo assegnato a ZEN (dalle impostazioni): distanza del cursore da lì
-        let pos = stored_drop_position(&handle);
-        let (mw, mh) = w
+// ---------- pallino trascinabile (ZEN ridotto a dot) ----------
+
+static DOT_ACTIVE: AtomicBool = AtomicBool::new(false);
+
+/// Bordo dello schermo dove il pallino si "riposa": trascinato lì sparisce.
+const DOT_REST_Y: i32 = 40;
+
+#[tauri::command]
+fn dot_show(app: tauri::AppHandle) -> Result<(), String> {
+    let (x, y) = if let Some(p) = app.get_webview_window("panel") {
+        p.outer_position()
+            .map(|q| (q.x + 60, q.y + 60))
+            .unwrap_or((240, 240))
+    } else {
+        (240, 240)
+    };
+    if let Some(d) = app.get_webview_window("dot") {
+        let _ = d.set_position(tauri::Position::Physical(tauri::PhysicalPosition { x, y }));
+        let _ = d.show();
+        let _ = d.set_focus();
+    }
+    if let Some(p) = app.get_webview_window("panel") {
+        let _ = p.hide();
+    }
+    if let Some(w) = app.get_webview_window("drop") {
+        let _ = w.hide();
+        let _ = w.emit("zen-drop-state", false);
+    }
+    DOT_ACTIVE.store(true, Ordering::SeqCst);
+    Ok(())
+}
+
+#[tauri::command]
+fn dot_hide(app: tauri::AppHandle) -> Result<(), String> {
+    if let Some(d) = app.get_webview_window("dot") {
+        let _ = d.hide();
+    }
+    DOT_ACTIVE.store(false, Ordering::SeqCst);
+    Ok(())
+}
+
+#[tauri::command]
+fn dot_move(app: tauri::AppHandle, x: i32, y: i32) -> Result<(), String> {
+    if let Some(d) = app.get_webview_window("dot") {
+        let (sw, sh) = d
             .current_monitor()
             .ok()
             .flatten()
             .map(|m| (m.size().width as i32, m.size().height as i32))
             .unwrap_or((1920, 1080));
-        let edge_dist: i32 = match pos.as_str() {
-            "bottom" => mh - cy,
-            "left" => cx,
-            "right" => mw - cx,
-            _ => cy,
-        };
-        // Watchdog anti-stuck: cursore lontano per piu di ~3s -> forza chiusura
-        // (mai durante una notifica di risposta: resta finché non la apri)
-        if edge_dist > 320 && !DROP_DRAGGING.load(Ordering::SeqCst) && !NOTIFY_PINNED.load(Ordering::SeqCst) {
-            far_ticks += 1;
-            if far_ticks > 36 {
-                DROP_PINNED.store(false, Ordering::SeqCst);
-                far_ticks = 0;
+        let x = x.clamp(-40, sw.saturating_sub(8));
+        let y = y.clamp(-40, sh.saturating_sub(8));
+        let _ = d.set_position(tauri::Position::Physical(tauri::PhysicalPosition { x, y }));
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn dot_pos(app: tauri::AppHandle) -> (i32, i32) {
+    if let Some(d) = app.get_webview_window("dot") {
+        if let Ok(p) = d.outer_position() {
+            return (p.x, p.y);
+        }
+    }
+    (240, 240)
+}
+
+/// Click sul pallino: il pannello si apre ESATTAMENTE lì (poi il pallino sparisce).
+#[tauri::command]
+fn dot_open(app: tauri::AppHandle) -> Result<(), String> {
+    let (x, y) = dot_pos(app.clone());
+    if let Some(d) = app.get_webview_window("dot") {
+        let _ = d.hide();
+    }
+    DOT_ACTIVE.store(false, Ordering::SeqCst);
+    if let Some(w) = app.get_webview_window("panel") {
+        let (sw, sh) = w
+            .current_monitor()
+            .ok()
+            .flatten()
+            .map(|m| (m.size().width as i32, m.size().height as i32))
+            .unwrap_or((1920, 1080));
+        let size = w.outer_size().map(|z| (z.width as i32, z.height as i32)).unwrap_or((480, 700));
+        let nx = x.clamp(0, (sw - size.0).max(0));
+        let ny = y.clamp(0, (sh - size.1).max(0));
+        let _ = w.set_position(tauri::Position::Physical(tauri::PhysicalPosition { x: nx, y: ny }));
+    }
+    show_panel_window(&app);
+    Ok(())
+}
+
+fn setup_drop_tracker(app: &tauri::AppHandle) {
+    size_drop_to_monitor(app);
+    let handle = app.clone();
+    std::thread::spawn(move || {
+        let mut last_ignore: Option<bool> = None;
+        let mut idle_since: Option<std::time::Instant> = None;
+        loop {
+            std::thread::sleep(std::time::Duration::from_millis(120));
+            let Some(w) = handle.get_webview_window("drop") else {
+                continue;
+            };
+            // Pallino in giro: la goccia non scende finché non è riposato.
+            if DOT_ACTIVE.load(Ordering::SeqCst) {
+                if w.is_visible().unwrap_or(false) {
+                    let _ = w.hide();
+                    let _ = w.emit("zen-drop-state", false);
+                    last_ignore = None;
+                }
+                idle_since = None;
+                continue;
             }
-        } else {
-            far_ticks = 0;
-        }
-        let pinned = DROP_PINNED.load(Ordering::SeqCst) || DROP_DRAGGING.load(Ordering::SeqCst);
-        let notify = NOTIFY_PINNED.load(Ordering::SeqCst);
-        // Zona larga sul bordo assegnato: la goccia resta finché il cursore
-        // è nei ~120px, così si fa in tempo a prenderla e trascinarla.
-        // La finestra resta click-through tranne sulla pill: nessun click rubato.
-        let want_visible = edge_dist <= 120 || pinned || notify || (held && edge_dist <= 220);
-        let is_visible = w.is_visible().unwrap_or(true);
-        if want_visible && !is_visible {
-            let _ = w.show();
-            let _ = w.emit("zen-drop-state", true);
-            last_ignore = None;
-        } else if !want_visible && is_visible {
-            let _ = w.hide();
-            let _ = w.emit("zen-drop-state", false);
-            last_ignore = None;
-        }
-        if want_visible {
+            #[cfg(target_os = "windows")]
+            let (cx, cy) = winmouse::cursor();
+            #[cfg(not(target_os = "windows"))]
+            let (cx, cy) = (0i32, 9999i32);
+            #[cfg(target_os = "windows")]
+            let held = winmouse::lbutton_held();
+            #[cfg(not(target_os = "windows"))]
+            let held = false;
+            // Bordo assegnato a ZEN (dalle impostazioni): distanza del cursore da lì
+            let pos = stored_drop_position(&handle);
+            let (mw, mh) = w
+                .current_monitor()
+                .ok()
+                .flatten()
+                .map(|m| (m.size().width as i32, m.size().height as i32))
+                .unwrap_or((1920, 1080));
+            let edge_dist: i32 = match pos.as_str() {
+                "bottom" => mh - cy,
+                "left" => cx,
+                "right" => mw - cx,
+                _ => cy,
+            };
             // Coordinate cursore relative alla finestra (pixel fisici)
             let scale = w.scale_factor().unwrap_or(1.0) as f64;
             let (wx, wy) = w
@@ -2788,16 +2867,42 @@ fn setup_drop_tracker(app: &tauri::AppHandle) {
                 && ly >= 8.0 * scale
                 && ly <= 52.0 * scale;
             let in_win = lx >= 0.0 && ly >= 0.0 && lx <= ww && ly <= wh;
-            // Interattiva solo sulla pill, o su tutta la finestrella mentre trascini
-            // (drag di file o gesto drag-down): un drag non fa mai click accidentali.
-            let interactive = in_pill || ((held || DROP_DRAGGING.load(Ordering::SeqCst)) && in_win);
-            // Applica il cambio solo quando cambia davvero: toccare gli stili
-            // della finestra a ogni giro forza il ricompositing e lagga il PC.
-            if last_ignore != Some(!interactive) {
-                let _ = w.set_ignore_cursor_events(!interactive);
-                last_ignore = Some(!interactive);
+            let pinned = DROP_PINNED.load(Ordering::SeqCst) || DROP_DRAGGING.load(Ordering::SeqCst);
+            let notify = NOTIFY_PINNED.load(Ordering::SeqCst);
+            // Si apre SOLO col mouse precisamente attaccato al tetto del bordo.
+            let at_roof = edge_dist <= 2;
+            let busy = pinned || notify || (held && in_win);
+            // 2 secondi di inutilizzo: conta solo l'interazione col bordo/pill.
+            if at_roof || in_pill || busy {
+                idle_since = None;
+            } else if idle_since.is_none() {
+                idle_since = Some(std::time::Instant::now());
             }
-        }
+            let idle_expired = idle_since
+                .map(|t| t.elapsed() >= std::time::Duration::from_secs(2))
+                .unwrap_or(false);
+            let is_visible = w.is_visible().unwrap_or(true);
+            let want_visible = (at_roof || busy || (is_visible && in_pill)) && !idle_expired;
+            if want_visible && !is_visible {
+                let _ = w.show();
+                let _ = w.emit("zen-drop-state", true);
+                last_ignore = None;
+            } else if !want_visible && is_visible {
+                let _ = w.hide();
+                let _ = w.emit("zen-drop-state", false);
+                last_ignore = None;
+            }
+            if want_visible {
+                // Interattiva solo sulla pill, o su tutta la finestrella mentre trascini
+                // (drag di file o gesto drag-down): un drag non fa mai click accidentali.
+                let interactive = in_pill || ((held || DROP_DRAGGING.load(Ordering::SeqCst)) && in_win);
+                // Applica il cambio solo quando cambia davvero: toccare gli stili
+                // della finestra a ogni giro forza il ricompositing e lagga il PC.
+                if last_ignore != Some(!interactive) {
+                    let _ = w.set_ignore_cursor_events(!interactive);
+                    last_ignore = Some(!interactive);
+                }
+            }
         }
     });
 }
@@ -2833,6 +2938,11 @@ fn main() {
             hide_settings,
             get_drop_position,
             set_drop_position,
+            dot_show,
+            dot_hide,
+            dot_move,
+            dot_pos,
+            dot_open,
             get_autostart,
             set_autostart,
             get_sound,

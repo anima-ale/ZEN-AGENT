@@ -846,6 +846,13 @@ export default function PanelApp() {
           </div>
         )}
       </div>
+      <button
+        id="dot-btn"
+        title="Riduci a pallino trascinabile"
+        onClick={() => api.dotShow().catch(() => undefined)}
+      >
+        <span />
+      </button>
     </div>
   );
 }

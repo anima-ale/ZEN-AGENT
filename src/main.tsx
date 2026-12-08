@@ -6,6 +6,7 @@ import SnakeApp from "./game/SnakeApp";
 import TasksApp from "./tasks/TasksApp";
 import SettingsApp from "./settings/SettingsApp";
 import VoiceApp from "./voice/VoiceApp";
+import DotApp from "./dot/DotApp";
 import "./styles.css";
 
 const params = new URLSearchParams(location.search);
@@ -20,6 +21,7 @@ function Root() {
   if (mode === "tasks") return <TasksApp />;
   if (mode === "settings") return <SettingsApp />;
   if (mode === "voice") return <VoiceApp />;
+  if (mode === "dot") return <DotApp />;
   return <PanelApp />;
 }
 

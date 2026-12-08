@@ -1,5 +1,9 @@
 # Changelog ZEN-AGENT
 
+## [0.9.0]
+- Goccia più discreta: si apre solo col mouse attaccato al bordo (2px) e si chiude dopo 2s di inutilizzo o all'apertura del pannello.
+- Tasto lineetta in alto a destra (sporge dal pannello): trasforma ZEN in un pallino trascinabile sempre su schermo. Click sul pallino = pannello esattamente lì; trascinato in alto = si riposa e sparisce. Mentre il pallino c'è, la goccia non scende.
+
 ## [0.8.9]
 - Identità vera: a "chi sei?" ZEN risponde sempre di essere ZEN Nebula, l'agente AI sviluppato allo ZEN LAB da Alessandro Petrosino, senza inventare altre origini.
 

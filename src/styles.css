@@ -755,6 +755,62 @@ body[data-graphics="neo"] *:not(.unified-input-wrapper):not(.unified-input-wrapp
 #voice-mic svg { width: 24px; height: 24px; }
 #voice-mic:active { transform: scale(0.94); }
 
+/* ============ pallino ZEN e tasto lineetta ============ */
+#dot-btn {
+  pointer-events: auto;
+  position: absolute;
+  top: 3px;
+  right: max(14px, calc(50% - 228px + 14px));
+  width: 30px;
+  height: 12px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+#dot-btn span { display: block; width: 12px; height: 2px; background: var(--text-sub); border-radius: 1px; }
+#dot-btn:hover { border-color: var(--gold); background: var(--relief); }
+#dot-btn:hover span { background: var(--gold); }
+#dot-btn:active { transform: translateY(1px); }
+
+#dot-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+#dot-root:active { cursor: grabbing; }
+.dot-ball {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 9, 0.88);
+  border: 1px solid var(--gold);
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+.dot-ball .dot-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  transition: background 0.1s ease;
+}
+.dot-ball.hot { transform: scale(1.2); border-color: var(--err); }
+.dot-ball.hot .dot-core { background: var(--err); }
+
 /* ============ scatola pensiero animata (sparisce alla risposta) ============ */
 .think-box {
   display: flex;

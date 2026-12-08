@@ -1,6 +1,6 @@
 {
-    "version":  "0.8.9",
-    "notes":  "- Identità vera: a \"chi sei?\" ZEN risponde sempre di essere ZEN Nebula, l\u0027agente AI sviluppato allo ZEN LAB da Alessandro Petrosino, senza inventare altre origini.",
+    "version":  "0.9.0",
+    "notes":  "- Goccia più discreta: si apre solo col mouse attaccato al bordo (2px) e si chiude dopo 2s di inutilizzo o all\u0027apertura del pannello.\n- Tasto lineetta in alto a destra (sporge dal pannello): trasforma ZEN in un pallino trascinabile sempre su schermo. Click sul pallino = pannello esattamente lì; trascinato in alto = si riposa e sparisce. Mentre il pallino c\u0027è, la goccia non scende.",
     "url":  "https://github.com/anima-ale/ZEN-AGENT/releases/latest/download/ZEN-AGENT_x64-setup.exe",
-    "sha256":  "cc5b144acf0799e6691d5cda0e5eacb02f42510411cc32cc9ca4a2eda530d61e"
+    "sha256":  "c0fa12c2263f9760b4c6b1ac579e1e556c8fe9ac883f02bd4f3e7d0ca1738534"
 }
