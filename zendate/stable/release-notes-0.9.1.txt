@@ -1,0 +1,1 @@
+- La lineetta di minimizzazione nel pannello è sostituita da quella del pallino; finestra principale non più ridimensionabile (l'input elastico continua a funzionare).

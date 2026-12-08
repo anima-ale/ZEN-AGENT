@@ -1,5 +1,8 @@
 # Changelog ZEN-AGENT
 
+## [0.9.1]
+- La lineetta di minimizzazione nel pannello è sostituita da quella del pallino; finestra principale non più ridimensionabile (l'input elastico continua a funzionare).
+
 ## [0.9.0]
 - Goccia più discreta: si apre solo col mouse attaccato al bordo (2px) e si chiude dopo 2s di inutilizzo o all'apertura del pannello.
 - Tasto lineetta in alto a destra (sporge dal pannello): trasforma ZEN in un pallino trascinabile sempre su schermo. Click sul pallino = pannello esattamente lì; trascinato in alto = si riposa e sparisce. Mentre il pallino c'è, la goccia non scende.

@@ -1,6 +1,6 @@
 {
-    "version":  "0.9.0",
-    "notes":  "- Goccia più discreta: si apre solo col mouse attaccato al bordo (2px) e si chiude dopo 2s di inutilizzo o all\u0027apertura del pannello.\n- Tasto lineetta in alto a destra (sporge dal pannello): trasforma ZEN in un pallino trascinabile sempre su schermo. Click sul pallino = pannello esattamente lì; trascinato in alto = si riposa e sparisce. Mentre il pallino c\u0027è, la goccia non scende.",
+    "version":  "0.9.1",
+    "notes":  "- La lineetta di minimizzazione nel pannello è sostituita da quella del pallino; finestra principale non più ridimensionabile (l\u0027input elastico continua a funzionare).",
     "url":  "https://github.com/anima-ale/ZEN-AGENT/releases/latest/download/ZEN-AGENT_x64-setup.exe",
-    "sha256":  "c0fa12c2263f9760b4c6b1ac579e1e556c8fe9ac883f02bd4f3e7d0ca1738534"
+    "sha256":  "40bcc023c91630ee77c86487d5e3fe960e73ea8c9ef8c4a296a5a8ab272a3fe7"
 }

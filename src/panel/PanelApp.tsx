@@ -648,9 +648,6 @@ export default function PanelApp() {
           <button className="icon-btn" title="Elimina definitivamente la chat" onClick={clearHistory}>
             <Icon d={P.trash} />
           </button>
-          <button className="icon-btn" title="Riduci nel rettangolino ZEN" onClick={minimizeUp}>
-            <Icon d={P.minus} />
-          </button>
         </div>
 
         <div id="status-bar">
