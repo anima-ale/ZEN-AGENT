@@ -1,5 +1,9 @@
 # Changelog ZEN-AGENT
 
+## [0.10.0]
+- Grafica NEO1 rimossa: pannello e finestre in vetro trasparente con blur acrilico in tempo reale (DWM) del desktop sotto.
+- Volto ZEN con visi (visi-react): avatar WebGL che reagisce a tutto — pensa quando elabora, lavora sugli strumenti, annuisce a ogni attività completata, parla alla risposta, si spaventa agli errori e ascolta mentre scrivi.
+
 ## [0.9.2]
 - Il trattino fluttuante diventa un normale tasto nell'header (crea il pallino), accanto a una X che riporta subito la finestra nel rettangolino ZEN in alto.
 

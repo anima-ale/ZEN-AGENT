@@ -1,6 +1,6 @@
 {
-    "version":  "0.9.2",
-    "notes":  "- Il trattino fluttuante diventa un normale tasto nell\u0027header (crea il pallino), accanto a una X che riporta subito la finestra nel rettangolino ZEN in alto.",
+    "version":  "0.10.0",
+    "notes":  "- Grafica NEO1 rimossa: pannello e finestre in vetro trasparente con blur acrilico in tempo reale (DWM) del desktop sotto.\n- Volto ZEN con visi (visi-react): avatar WebGL che reagisce a tutto — pensa quando elabora, lavora sugli strumenti, annuisce a ogni attività completata, parla alla risposta, si spaventa agli errori e ascolta mentre scrivi.",
     "url":  "https://github.com/anima-ale/ZEN-AGENT/releases/latest/download/ZEN-AGENT_x64-setup.exe",
-    "sha256":  "76cefa4819b222902a46880ad748367167d94d360ac47fd7ac76cabd97b3c999"
+    "sha256":  "b285beccc60237d6d536f690f52eb510a48379cf287332c378477cc31b80e1ee"
 }

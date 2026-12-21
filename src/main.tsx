@@ -13,7 +13,6 @@ const params = new URLSearchParams(location.search);
 const mode = params.get("window") ?? "panel";
 
 document.body.style.background = "transparent";
-document.body.dataset.graphics = "neo";
 
 function Root() {
   if (mode === "drop") return <DropApp />;

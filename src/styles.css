@@ -559,12 +559,6 @@ button:focus-visible, textarea:focus-visible {
 .drop-overlay-title { font-size: 15px; font-weight: 600; }
 .drop-overlay-sub { font-family: var(--mono); font-size: 10px; color: var(--text-sub); margin-top: 6px; }
 
-/* interruttore NEO 1: niente blur fuori dalla barra input */
-body[data-graphics="neo"] *:not(.unified-input-wrapper):not(.unified-input-wrapper *) {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
 /* ============ chiusura animata verso l'alto (diventa rettangolino ZEN) ============ */
 #panel {
   transition: transform 0.24s ease-in, opacity 0.24s ease-in;
@@ -1200,3 +1194,33 @@ body[data-graphics="neo"] *:not(.unified-input-wrapper):not(.unified-input-wrapp
   user-select: none;
 }
 #set-auto input { accent-color: var(--gold); }
+
+/* ============ VETRO: blur acrilico in tempo reale ============ */
+#panel-root { padding: 0; }
+#panel {
+  max-width: none;
+  width: 100%;
+  height: 100vh;
+  max-height: none;
+  background: rgba(12, 12, 16, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+}
+#panel-header { background: rgba(255, 255, 255, 0.04); }
+#status-bar, #update-bar, #repair-bar, #attach-bar, #think-bar { background: transparent; }
+#composer { background: transparent; }
+.unified-input-wrapper {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.unified-input-wrapper:focus-within { border-color: rgba(232, 176, 75, 0.6); }
+.msg.user { background: rgba(255, 255, 255, 0.07); }
+.attach-chip { background: rgba(255, 255, 255, 0.07); }
+.think-box { background: rgba(255, 255, 255, 0.05); }
+#aux-card { background: rgba(12, 12, 16, 0.5); }
+#voice-card { background: rgba(12, 12, 16, 0.5); }
+
+/* volto ZEN (visi): trasparente, si adatta */
+.visi-face { flex-shrink: 0; position: relative; overflow: hidden; border-radius: 50%; }
+.visi-face canvas { width: 100% !important; height: 100% !important; display: block; }
+.think-visi { margin: 0 2px 0 -2px; }

@@ -13,6 +13,8 @@ import {
   type UpdateInfo,
   type UpdateProgress,
 } from "../api";
+import VisiFace from "../visi/VisiFace";
+import { zen } from "../visi/zen-face";
 
 interface Msg {
   id: number;
@@ -264,6 +266,10 @@ export default function PanelApp() {
     }
   }, [messages]);
 
+  useEffect(() => {
+    if (busy) zen.think();
+  }, [busy]);
+
   // contatore secondi di pensiero (per bottone snake a 20s)
   useEffect(() => {
     if (!busy) {
@@ -394,6 +400,9 @@ export default function PanelApp() {
       const appendLive = (line: string) => {
         if (!alive || liveId.current == null) return;
         lastEventRef.current = Date.now();
+        // Il volto ZEN reagisce a ogni evento del motore.
+        if (line.startsWith('OK "')) zen.ok();
+        else if (line.startsWith("▶ ")) zen.work();
         const id = liveId.current;
         setMessages((m) =>
           m.map((msg) => (msg.id === id ? { ...msg, text: msg.text ? `${msg.text}\n${line}` : line } : msg)),
@@ -461,6 +470,8 @@ export default function PanelApp() {
       return finalText;
     } catch (e) {
       const err = String(e);
+      zen.err();
+      window.setTimeout(() => zen.idle(), 3000);
       setMessages((m) => m.map((msg) => (msg.id === id ? { ...msg, text: "Errore: " + err } : msg)));
       if (err.includes("no session table")) setNeedsRepair(true);
       return "Errore: " + err;
@@ -475,6 +486,8 @@ export default function PanelApp() {
     busyRef.current = false;
     setBusy(false);
     setBusySecs(0);
+    zen.speak();
+    window.setTimeout(() => zen.idle(), 3500);
     api.hideGame().catch(() => undefined);
     if (hiddenWhileBusy.current) {
       hiddenWhileBusy.current = false;
@@ -634,7 +647,7 @@ export default function PanelApp() {
     <div id="panel-root">
       <div id="panel" className={closing ? "panel-closing" : ""}>
         <div id="panel-header">
-          <div className="orb">Z</div>
+          <VisiFace size={28} />
           <div className="titles">
             <b>ZEN-AGENT</b>
             <span>{status ? `ZEN Nebula - ${status.model || "motore pronto"}` : "avvio motore..."}</span>
@@ -713,7 +726,7 @@ export default function PanelApp() {
               <div key={m.id} className="msg agent md-wrap" title={m.t ? new Date(m.t).toLocaleString() : undefined}>
                 {m.id === liveId.current && busy && (
                   <div className={`think-box ${stalled >= 45 ? "stalled" : ""}`}>
-                    <span className="think-box-orb" />
+                    <VisiFace size={26} className="think-visi" />
                     <span className="think-box-title">ragiono</span>
                     <span className="think-box-time">{elapsed}s</span>
                     <span className="think-bar-anim">
@@ -786,6 +799,10 @@ export default function PanelApp() {
               onChange={(e) => {
                 setPrompt(e.target.value);
                 window.setTimeout(adjustInput, 0);
+                if (!busyRef.current) {
+                  if (e.target.value.trim()) zen.listen();
+                  else zen.idle();
+                }
               }}
               placeholder="Chiedi a ZEN Nebula di fare cose sul tuo PC... (Invio = invia)"
               onKeyDown={(e) => {

@@ -1,0 +1,2 @@
+- Grafica NEO1 rimossa: pannello e finestre in vetro trasparente con blur acrilico in tempo reale (DWM) del desktop sotto.
+- Volto ZEN con visi (visi-react): avatar WebGL che reagisce a tutto — pensa quando elabora, lavora sugli strumenti, annuisce a ogni attività completata, parla alla risposta, si spaventa agli errori e ascolta mentre scrivi.
