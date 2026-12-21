@@ -1195,32 +1195,42 @@ button:focus-visible, textarea:focus-visible {
 }
 #set-auto input { accent-color: var(--gold); }
 
-/* ============ VETRO: blur acrilico in tempo reale ============ */
+/* ============ NEO1: finestra nera, angoli retti, volto grande in alto ============ */
 #panel-root { padding: 0; }
 #panel {
   max-width: none;
   width: 100%;
   height: 100vh;
   max-height: none;
-  background: rgba(12, 12, 16, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  overflow: hidden;
 }
-#panel-header { background: rgba(255, 255, 255, 0.04); }
-#status-bar, #update-bar, #repair-bar, #attach-bar, #think-bar { background: transparent; }
-#composer { background: transparent; }
-.unified-input-wrapper {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+#panel-header { border-radius: 0; padding-top: 86px; }
+#panel .orb { border-radius: 0; }
+
+/* Il volto esce da dietro il bordo alto e resta grande sopra la finestra */
+.zen-hero {
+  position: absolute;
+  top: -52px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 6;
 }
-.unified-input-wrapper:focus-within { border-color: rgba(232, 176, 75, 0.6); }
-.msg.user { background: rgba(255, 255, 255, 0.07); }
-.attach-chip { background: rgba(255, 255, 255, 0.07); }
-.think-box { background: rgba(255, 255, 255, 0.05); }
-#aux-card { background: rgba(12, 12, 16, 0.5); }
-#voice-card { background: rgba(12, 12, 16, 0.5); }
+.zen-hero .visi-face {
+  width: 150px;
+  height: 150px;
+  overflow: visible;
+  border-radius: 0;
+  filter: drop-shadow(0 0 18px rgba(232, 176, 75, 0.18));
+}
 
 /* volto ZEN (visi): trasparente, si adatta */
-.visi-face { flex-shrink: 0; position: relative; overflow: hidden; border-radius: 50%; }
+.visi-face { flex-shrink: 0; position: relative; overflow: hidden; border-radius: 0; }
 .visi-face canvas { width: 100% !important; height: 100% !important; display: block; }
 .think-visi { margin: 0 2px 0 -2px; }
+

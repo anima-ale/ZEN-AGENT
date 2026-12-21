@@ -1,5 +1,8 @@
 # Changelog ZEN-AGENT
 
+## [0.10.1]
+- Ritorno a NEO1: finestra nera piena, angoli completamente retti, niente acrilico. Il volto ZEN è grande (150px) ed esce da dietro il bordo alto della finestra.
+
 ## [0.10.0]
 - Grafica NEO1 rimossa: pannello e finestre in vetro trasparente con blur acrilico in tempo reale (DWM) del desktop sotto.
 - Volto ZEN con visi (visi-react): avatar WebGL che reagisce a tutto — pensa quando elabora, lavora sugli strumenti, annuisce a ogni attività completata, parla alla risposta, si spaventa agli errori e ascolta mentre scrivi.

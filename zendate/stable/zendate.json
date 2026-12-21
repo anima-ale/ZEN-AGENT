@@ -1,6 +1,6 @@
 {
-    "version":  "0.10.0",
-    "notes":  "- Grafica NEO1 rimossa: pannello e finestre in vetro trasparente con blur acrilico in tempo reale (DWM) del desktop sotto.\n- Volto ZEN con visi (visi-react): avatar WebGL che reagisce a tutto — pensa quando elabora, lavora sugli strumenti, annuisce a ogni attività completata, parla alla risposta, si spaventa agli errori e ascolta mentre scrivi.",
+    "version":  "0.10.1",
+    "notes":  "- Ritorno a NEO1: finestra nera piena, angoli completamente retti, niente acrilico. Il volto ZEN è grande (150px) ed esce da dietro il bordo alto della finestra.",
     "url":  "https://github.com/anima-ale/ZEN-AGENT/releases/latest/download/ZEN-AGENT_x64-setup.exe",
-    "sha256":  "b285beccc60237d6d536f690f52eb510a48379cf287332c378477cc31b80e1ee"
+    "sha256":  "afce0aceea636d25ea41631831e9aec5fd377975da782b897a98eb59e04aa479"
 }

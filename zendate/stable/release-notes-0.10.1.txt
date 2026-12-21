@@ -1,0 +1,1 @@
+- Ritorno a NEO1: finestra nera piena, angoli completamente retti, niente acrilico. Il volto ZEN è grande (150px) ed esce da dietro il bordo alto della finestra.

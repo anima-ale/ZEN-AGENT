@@ -646,8 +646,11 @@ export default function PanelApp() {
   return (
     <div id="panel-root">
       <div id="panel" className={closing ? "panel-closing" : ""}>
+        <div className="zen-hero">
+          <VisiFace size={150} framing="bust" />
+        </div>
         <div id="panel-header">
-          <VisiFace size={28} />
+          <div className="orb">Z</div>
           <div className="titles">
             <b>ZEN-AGENT</b>
             <span>{status ? `ZEN Nebula - ${status.model || "motore pronto"}` : "avvio motore..."}</span>
